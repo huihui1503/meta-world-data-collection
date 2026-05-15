@@ -15,3 +15,4 @@ export MUJOCO_GL=egl
 export PYOPENGL_PLATFORM=egl
 
 uv run python3 data_collector/data_collector.py --task hammer-v3 --n_episodes 1200 --max_steps 800 --split_ratio 0.84
+

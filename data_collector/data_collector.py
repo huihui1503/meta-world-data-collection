@@ -81,7 +81,7 @@ def collect_trajectories(
         ep_obs = []
         success = False
         total_reward = 0
-        img = env.render()
+
         for step in range(max_steps):
             action = policy_fn(obs)
             _, reward, terminated, truncated, info = env.step(action)
@@ -132,7 +132,7 @@ def collect_trajectories(
 def create_file_name(reward: int, length: int):
     timestamp = datetime.now().strftime("%Y%m%dT%H%M%S")
     uid = uuid.uuid4().hex[:22]
-    filename = f"{timestamp}-{uid}-len{length}-rew{reward:.1f}.npz"
+    filename = f"{timestamp}-{uid}-len{length}-rew{reward}.npz"
     return filename
 
 def create_data_folder(save_dir: str, task_name: str, data_type: str):
@@ -188,7 +188,7 @@ def parse_args():
 
 if __name__ == "__main__":
     args = parse_args()
-
+    
     dataset = collect_trajectories(
         task_name=args.task,
         policy_fn=load_policy(args.task),
